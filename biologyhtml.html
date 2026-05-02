@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology Reviewer — Detailed Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0f14; --surface:#131920; --surface2:#1a2230;
+  --border:#222d3a; --border2:#2d3f52;
+  --text:#dde6f0; --muted:#5e7a96; --muted2:#8aa3bc;
+  --a1:#58a6ff; --a2:#3fb950; --a3:#e3b341; --a4:#f07178; --a5:#c792ea;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── ambient ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 100% 55% at 10% 0%,   rgba(88,166,255,.055) 0%,transparent 55%),
+    radial-gradient(ellipse 70%  45% at 90% 100%,  rgba(63,185,80,.045)  0%,transparent 55%),
+    radial-gradient(ellipse 60%  60% at 50% 50%,   rgba(199,144,234,.03) 0%,transparent 65%);
+}
+
+/* ══ HEADER ══ */
+header{
+  position:relative;z-index:10;
+  padding:3.5rem 2rem 2.5rem;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.hdr-label{
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--a2);font-weight:600;margin-bottom:.9rem;
+}
+header h1{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;
+  background:linear-gradient(130deg,#e8f0fb 0%,#6e9fc8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.7rem;
+}
+.hdr-sub{color:var(--muted2);font-size:.95rem;font-weight:300;max-width:480px;margin:0 auto 1.6rem;}
+.hdr-stats{
+  display:inline-flex;gap:1.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:40px;padding:.5rem 1.5rem;
+  font-size:.78rem;font-weight:500;color:var(--muted2);
+}
+.hdr-stats span b{color:var(--text);}
+
+/* ══ TAB NAV ══ */
+.tab-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(11,15,20,.9);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  padding:0 1rem;
+}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{
+  flex-shrink:0;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;
+  padding:.9rem 1.1rem;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:.45rem;
+  transition:color .2s,border-color .2s;
+}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--la,#58a6ff);}
+.tab-dot{width:7px;height:7px;border-radius:50%;background:var(--la,#58a6ff);flex-shrink:0;}
+
+/* ══ LAYOUT ══ */
+main{position:relative;z-index:5;max-width:960px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.lesson-panel{display:none;animation:fadeUp .35s ease;}
+.lesson-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ LESSON HERO ══ */
+.hero{
+  border-radius:18px;border:1px solid var(--border);
+  padding:2rem 2.2rem 1.8rem;margin-bottom:2rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:var(--hg);opacity:.1;pointer-events:none;
+}
+.hero-num{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--la);font-weight:600;margin-bottom:.45rem;position:relative;}
+.hero h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.55rem,3.5vw,2.3rem);line-height:1.1;margin-bottom:.6rem;position:relative;}
+.hero-tag{font-size:.88rem;color:var(--muted2);font-weight:300;position:relative;}
+
+/* ══ SECTION ══ */
+.sec{margin-bottom:2.2rem;}
+.sec-hdr{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;}
+.sec-hdr h3{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;color:var(--text);}
+.sec-pill{
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  background:var(--la);color:#000;border-radius:4px;padding:.18em .55em;opacity:.85;
+}
+
+/* ══ CONCEPT CARDS ══ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1rem 1.1rem;transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--la);transform:translateY(-2px);}
+.card-t{font-size:.75rem;font-weight:600;color:var(--la);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;}
+.card p{font-size:.84rem;color:var(--muted2);line-height:1.55;font-weight:300;}
+
+/* ══ TERMS ══ */
+.terms{display:flex;flex-direction:column;gap:.45rem;}
+.term{
+  display:grid;grid-template-columns:175px 1fr;gap:.9rem;
+  padding:.7rem 1rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;align-items:start;transition:border-color .2s;
+}
+.term:hover{border-color:var(--la);}
+.term-n{font-size:.82rem;font-weight:600;color:var(--la);}
+.term-d{font-size:.82rem;color:var(--muted2);line-height:1.5;font-weight:300;}
+
+/* ══ TABLE ══ */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:.83rem;}
+th{background:var(--surface2);padding:.6rem .9rem;text-align:left;color:var(--la);font-weight:600;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+td{padding:.6rem .9rem;color:var(--muted2);font-weight:300;line-height:1.45;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+td:first-child{color:var(--text);font-weight:500;}
+
+/* ══ DIAGRAM / PROCESS BOX ══ */
+.process{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1rem 1.2rem;
+}
+.proc-step{
+  background:var(--surface2);border:1px solid var(--border2);border-radius:8px;
+  padding:.4rem .75rem;font-size:.8rem;font-weight:500;color:var(--text);white-space:nowrap;
+}
+.proc-arr{color:var(--la);font-size:.9rem;font-weight:700;}
+
+/* ══ CALLOUT ══ */
+.callout{
+  border-left:3px solid var(--la);background:var(--surface);
+  border-radius:0 10px 10px 0;padding:.85rem 1.1rem;
+  font-size:.85rem;color:var(--muted2);line-height:1.55;font-weight:300;
+  margin-bottom:.7rem;
+}
+.callout b{color:var(--text);font-weight:600;}
+
+/* ══ QUIZ ══ */
+.quiz-wrap{margin-top:2.5rem;}
+.quiz-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;
+}
+.quiz-hdr h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;}
+.score-badge{
+  font-size:.75rem;font-weight:600;background:var(--surface);
+  border:1px solid var(--border);border-radius:20px;padding:.3rem .8rem;
+  color:var(--muted2);
+}
+.score-badge span{color:var(--la);font-weight:700;}
+
+.prog-wrap{height:5px;background:var(--border);border-radius:3px;margin-bottom:1.5rem;overflow:hidden;}
+.prog-fill{height:100%;background:var(--la);border-radius:3px;width:0%;transition:width .4s ease;}
+
+/* quiz filter */
+.quiz-filter{
+  display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap;
+}
+.flt-btn{
+  background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  color:var(--muted);font-size:.72rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  padding:.35rem .75rem;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.flt-btn:hover,.flt-btn.active{background:var(--la);border-color:var(--la);color:#000;}
+
+.q-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:1.15rem 1.3rem;margin-bottom:.75rem;transition:border-color .2s;
+}
+.q-item[data-answered="true"]{border-color:var(--border2);}
+.q-num{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--la);margin-bottom:.3rem;}
+.q-text{font-size:.9rem;color:var(--text);font-weight:400;margin-bottom:.85rem;line-height:1.5;}
+.q-opts{display:flex;flex-direction:column;gap:.4rem;}
+.q-opt{
+  background:var(--surface2);border:1px solid var(--border2);border-radius:9px;
+  color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:300;
+  padding:.55rem .9rem;cursor:pointer;text-align:left;transition:all .15s;
+  display:flex;align-items:flex-start;gap:.6rem;
+}
+.q-opt:hover:not(:disabled){background:rgba(255,255,255,.04);color:var(--text);border-color:var(--la);}
+.q-opt .opt-lbl{font-weight:600;color:var(--la);flex-shrink:0;font-size:.8rem;}
+.q-opt.correct{background:rgba(63,185,80,.13);border-color:#3fb950;color:#3fb950;}
+.q-opt.correct .opt-lbl{color:#3fb950;}
+.q-opt.wrong{background:rgba(240,113,120,.1);border-color:#f07178;color:#f07178;}
+.q-opt.wrong .opt-lbl{color:#f07178;}
+.q-opt.reveal{background:rgba(63,185,80,.08);border-color:#3fb950;color:#3fb950;}
+.q-opt.reveal .opt-lbl{color:#3fb950;}
+.q-opt:disabled{cursor:default;}
+
+.q-fb{
+  display:none;margin-top:.7rem;padding:.7rem .9rem;
+  border-radius:9px;font-size:.82rem;line-height:1.5;font-weight:400;
+}
+.q-fb.show{display:block;}
+.q-fb.ok{background:rgba(63,185,80,.1);color:#3fb950;border:1px solid rgba(63,185,80,.25);}
+.q-fb.bad{background:rgba(240,113,120,.09);color:#f07178;border:1px solid rgba(240,113,120,.22);}
+.q-fb .exp{margin-top:.3rem;font-size:.8rem;opacity:.85;line-height:1.5;}
+
+/* reset btn */
+.reset-btn{
+  background:none;border:1px solid var(--border);border-radius:8px;
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;
+  padding:.4rem .9rem;cursor:pointer;transition:all .2s;margin-top:1rem;
+}
+.reset-btn:hover{border-color:var(--la);color:var(--la);}
+
+/* ══ MISC ══ */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+@media(max-width:600px){
+  .term{grid-template-columns:1fr;gap:.2rem;}
+  .card-grid{grid-template-columns:1fr;}
+  .process{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-label">Comprehensive Study Guide · Biology</div>
+  <h1>Biology Reviewer</h1>
+  <p class="hdr-sub">In-depth notes, key terms, diagrams, comparisons, and 20 practice questions per lesson</p>
+  <div class="hdr-stats">
+    <span>📚 <b>5</b> Lessons</span>
+    <span>📖 <b>50+</b> Key Terms</span>
+    <span>❓ <b>100</b> Questions</span>
+  </div>
+</header>
+
+<nav class="tab-nav" id="tabNav"></nav>
+<main id="main"></main>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+const lessons = [
+
+// ─────────────────────────────────────────────
+// LESSON 1
+// ─────────────────────────────────────────────
+{
+  accent:'#58a6ff',
+  grad:'linear-gradient(135deg,#58a6ff,#1f6feb)',
+  num:'Lesson 1',
+  title:"Life's Support and Protective Structures",
+  tagline:'How living organisms are built, supported, and shielded at every level of organization.',
+  concepts:[
+    {t:'Cell Wall',p:"A rigid outer layer found outside the cell membrane in plants, fungi, and bacteria. In plants it is made of cellulose; in fungi, chitin; in bacteria, peptidoglycan. It provides shape, structural support, and protection against osmotic pressure but is absent in animal cells."},
+    {t:'Cell Membrane',p:"A phospholipid bilayer surrounding ALL living cells. It is semi-permeable — controlling what enters and exits — and maintains internal balance (homeostasis). Proteins embedded in the membrane carry out transport, signaling, and enzymatic functions."},
+    {t:'Skeletal System',p:"In vertebrates, an endoskeleton of bones and cartilage supports the body, protects organs (e.g., skull protects brain, rib cage protects lungs), and provides leverage for muscles. In arthropods, a chitin exoskeleton serves similar roles but must be shed (molting) for growth."},
+    {t:'Integumentary System',p:"The outermost covering — skin (humans), scales (fish/reptiles), feathers (birds), fur (mammals), bark (plants). It prevents water loss, blocks pathogens, regulates temperature, and senses the environment."},
+    {t:'Plant Support Structures',p:"Plants stay upright through cellulose cell walls, turgor pressure (water filling the central vacuole presses against the cell wall), and lignin-reinforced xylem vessels in woody plants. Loss of water causes wilting (plasmolysis)."},
+    {t:'Levels of Organization',p:"Life is organized hierarchically: Atom → Molecule → Organelle → Cell → Tissue → Organ → Organ System → Organism → Population → Community → Ecosystem → Biosphere. Each level has emergent properties not found at lower levels."},
+    {t:'Types of Animal Tissue',p:"(1) Epithelial — covers surfaces and lines cavities; (2) Connective — supports and connects (bone, blood, cartilage, tendons); (3) Muscle — enables movement; (4) Nervous — transmits electrical signals."},
+    {t:'Immune / Defense Structures',p:"First-line barriers: skin, mucus, cilia. Second line: inflammation, phagocytes. Third line: adaptive immunity with B-cells (antibodies) and T-cells. In plants: waxy cuticle, bark, chemical defenses (tannins, resins)."},
+  ],
+  terms:[
+    {n:'Cellulose',d:'Polysaccharide of glucose units forming plant cell walls; gives rigidity. Not digestible by most animals.'},
+    {n:'Turgor Pressure',d:'Pressure of water against the cell wall when the central vacuole is full; keeps herbaceous plants upright.'},
+    {n:'Plasmolysis',d:'Shrinking of the cell membrane away from the cell wall when a plant cell loses water to a hypertonic solution; causes wilting.'},
+    {n:'Chitin',d:'Structural polysaccharide forming insect/arthropod exoskeletons and fungal cell walls; stronger than cellulose.'},
+    {n:'Lignin',d:'Complex polymer deposited in secondary cell walls of xylem; provides the rigidity of wood.'},
+    {n:'Endoskeleton',d:'Internal skeleton (e.g., bones in vertebrates); grows with the organism.'},
+    {n:'Exoskeleton',d:'External skeleton (arthropods); must be shed via molting to allow growth.'},
+    {n:'Molting (Ecdysis)',d:'Process by which an arthropod sheds its old exoskeleton to grow; the animal is vulnerable during this time.'},
+    {n:'Epithelial Tissue',d:'Tissue lining surfaces and cavities; acts as barrier and often secretes substances.'},
+    {n:'Connective Tissue',d:'Tissue that supports, binds, and separates other tissues; includes bone, cartilage, blood, adipose, and tendons.'},
+    {n:'Homeostasis',d:'The maintenance of a stable internal environment (temperature, pH, blood glucose) despite external changes.'},
+    {n:'Phospholipid Bilayer',d:'Two-layer structure forming the cell membrane; hydrophilic heads face outward, hydrophobic tails face inward.'},
+    {n:'Semi-permeable',d:'Allowing only certain molecules to pass; the cell membrane is selectively permeable to maintain homeostasis.'},
+    {n:'Peptidoglycan',d:'The material forming bacterial cell walls; target of many antibiotics (e.g., penicillin).'},
+    {n:'Integument',d:'The external covering of an organism; in humans this is skin, nails, and hair.'},
+  ],
+  tables:[
+    {
+      title:'Endoskeleton vs Exoskeleton',
+      heads:['Feature','Endoskeleton','Exoskeleton'],
+      rows:[
+        ['Location','Inside the body','Outside the body'],
+        ['Material','Bone, cartilage','Chitin, calcium carbonate'],
+        ['Growth','Grows with the organism','Must be shed (molting)'],
+        ['Weight','Lighter relative to body size','Heavier; limits max body size'],
+        ['Protection','Protects internal organs','Protects entire body surface'],
+        ['Repair','Can self-repair (bone remodeling)','Cannot self-repair; replaced at molt'],
+        ['Examples','Humans, fish, birds, amphibians','Insects, crabs, lobsters, spiders'],
+      ]
+    },
+    {
+      title:'Animal Tissue Types',
+      heads:['Tissue','Function','Examples'],
+      rows:[
+        ['Epithelial','Lines surfaces, secretion, absorption','Skin, intestinal lining, lung alveoli'],
+        ['Connective','Support, binding, storage','Bone, blood, cartilage, fat'],
+        ['Muscle','Movement','Skeletal, cardiac, smooth muscle'],
+        ['Nervous','Signal transmission','Neurons, brain, spinal cord'],
+      ]
+    }
+  ],
+  processes:[
+    {label:'Levels of Organization',steps:['Cell','→','Tissue','→','Organ','→','Organ System','→','Organism','→','Population','→','Ecosystem']}
+  ],
+  callouts:[
+    '<b>Remember:</b> The cell membrane is present in ALL cells. The cell wall is ADDITIONAL and found only in plants, fungi, and bacteria.',
+    '<b>Key distinction:</b> Turgor pressure keeps plants with cell walls from collapsing; animal cells rely on the cytoskeleton and tissue structure instead.',
+    '<b>Exam tip:</b> Lignin + cellulose = woody plants. Cellulose only = herbaceous plants. Chitin = fungi & arthropods.'
+  ],
+  quiz:[
+    {q:'Which polysaccharide makes up the primary cell wall of plant cells?',opts:['Chitin','Glycogen','Cellulose','Peptidoglycan'],ans:2,exp:'Cellulose, made of beta-glucose chains, forms the rigid cell walls of plants. Chitin is for fungi/arthropods; peptidoglycan is for bacteria.'},
+    {q:'What is the primary function of the cell membrane that ALL cells share?',opts:['Provide rigidity to the cell','Selectively control what enters and exits the cell','Store genetic information','Produce energy for the cell'],ans:1,exp:'The phospholipid bilayer is semi-permeable — it regulates the passage of molecules to maintain homeostasis. Every living cell has a cell membrane.'},
+    {q:'Turgor pressure in plant cells is created by:',opts:['Air pressure from outside','Water filling the central vacuole and pressing against the cell wall','Calcium ions binding to cellulose','The cytoskeleton pushing outward'],ans:1,exp:'When the central vacuole is full of water, it pushes outward against the cell wall, creating turgor pressure that keeps herbaceous plants upright.'},
+    {q:'Which organism\'s outer covering is made of chitin?',opts:['Oak tree','Earthworm','Crab','Frog'],ans:2,exp:'Crabs are arthropods; their exoskeleton is composed of chitin — the same material found in insect exoskeletons and fungal cell walls.'},
+    {q:'A caterpillar shedding its exoskeleton to grow is called:',opts:['Regeneration','Molting (ecdysis)','Metamorphosis','Mitosis'],ans:1,exp:'Molting, or ecdysis, is the process by which arthropods shed their old chitin exoskeleton so the body can expand before the new exoskeleton hardens.'},
+    {q:'Lignin is a polymer that makes woody plant stems rigid. Where is it deposited?',opts:['In the cell membrane','In the phloem sieve tubes','In the secondary cell wall of xylem vessels','In the central vacuole'],ans:2,exp:'Lignin reinforces the secondary cell wall of xylem vessels, giving wood its strength and allowing tall trees to support their own weight.'},
+    {q:'A plant cell placed in a hypertonic (salty) solution will likely undergo:',opts:['Turgor (swelling)','Plasmolysis (shrinking)','Cell division','Osmosis inward'],ans:1,exp:'In a hypertonic solution, water exits the cell by osmosis; the cell membrane pulls away from the cell wall — this is plasmolysis, observed as wilting.'},
+    {q:'Which type of animal tissue is responsible for transmitting electrical signals?',opts:['Epithelial','Connective','Muscle','Nervous'],ans:3,exp:'Nervous tissue, composed of neurons and glial cells, transmits electrical impulses. The brain, spinal cord, and peripheral nerves are made of nervous tissue.'},
+    {q:'Bone, blood, cartilage, and tendons all belong to which tissue type?',opts:['Epithelial','Connective','Muscle','Nervous'],ans:1,exp:'Connective tissue is the most diverse tissue type; it supports, binds, and separates structures. Blood, bone, cartilage, adipose, and tendons are all connective tissues.'},
+    {q:'The correct order from smallest to largest biological level is:',opts:['Organ → Tissue → Cell → Organism','Cell → Tissue → Organ → Organ System → Organism','Tissue → Cell → Organ → Organism','Organism → System → Organ → Cell'],ans:1,exp:'The hierarchy is: Cell → Tissue → Organ → Organ System → Organism. Each level builds upon the structure and function of the level below it.'},
+    {q:'Which is NOT a function of the skeletal system?',opts:['Support and shape','Protect internal organs','Produce blood cells in bone marrow','Secrete digestive enzymes'],ans:3,exp:'The skeletal system supports the body, protects organs, and produces blood cells (in red bone marrow) and stores minerals. Digestive enzymes are produced by the digestive system (e.g., pancreas).'},
+    {q:'Penicillin kills bacteria by targeting their cell walls. Which molecule does it attack?',opts:['Cellulose','Chitin','Peptidoglycan','Phospholipid'],ans:2,exp:'Bacterial cell walls are made of peptidoglycan. Penicillin inhibits the enzymes that cross-link peptidoglycan chains, causing the wall to weaken and the cell to burst.'},
+    {q:'What happens to a plant when it loses too much water?',opts:['Cells undergo mitosis','The cell wall dissolves','The plant wilts due to loss of turgor pressure','Lignin production increases'],ans:2,exp:'Without water, the central vacuole deflates, turgor pressure drops, and the cell membrane pulls away from the wall (plasmolysis). The plant wilts and may die if not rehydrated.'},
+    {q:'Which structure acts as the FIRST LINE OF DEFENSE against pathogens in both animals and plants?',opts:['Antibodies','The skin / bark / cuticle','T-cells','White blood cells'],ans:1,exp:'Physical barriers are the first line: skin in animals, bark/waxy cuticle in plants. They prevent pathogens from entering the organism.'},
+    {q:'The rib cage is an example of which skeletal function?',opts:['Mineral storage','Blood cell production','Protection of vital organs','Leverage for muscle movement'],ans:2,exp:'The rib cage forms a protective cage around the lungs and heart. The skull similarly protects the brain. Protection is a primary skeletal function.'},
+    {q:'Fish scales, bird feathers, and human skin all belong to which organ system?',opts:['Digestive system','Skeletal system','Integumentary system','Circulatory system'],ans:2,exp:'The integumentary system is the outermost covering. In different vertebrates this takes the form of scales, feathers, fur, or skin — all serving protective functions.'},
+    {q:'Which tissue lines the inner surface of the digestive tract and enables nutrient absorption?',opts:['Connective','Muscle','Nervous','Epithelial'],ans:3,exp:'Epithelial tissue lines all body surfaces and cavities. The intestinal epithelium has folds (villi and microvilli) that greatly increase the surface area for nutrient absorption.'},
+    {q:'An insect\'s exoskeleton limits how large it can grow because:',opts:['Chitin breaks down in sunlight','It must be digested to allow growth','The weight of chitin increases faster than body strength can support','Insects do not produce growth hormones'],ans:2,exp:'As body size increases, weight (volume) grows faster than the exoskeleton\'s supporting strength (surface area). Beyond a certain size, an exoskeleton becomes too heavy to support itself.'},
+    {q:'What makes the cell membrane "semi-permeable"?',opts:['It is made of cellulose which has small pores','Its phospholipid bilayer allows small nonpolar molecules to pass but blocks large polar molecules','It contains DNA which controls what passes','It is solid and impermeable to all large molecules'],ans:1,exp:'The hydrophobic core of the phospholipid bilayer allows small nonpolar/uncharged molecules (O2, CO2) to pass freely, but blocks ions and large polar molecules without protein channels.'},
+    {q:'Which statement about connective tissue is CORRECT?',opts:['It is found only in muscles','Blood is not a connective tissue','It always contains large amounts of living cells packed tightly','Its cells are surrounded by an extracellular matrix'],ans:3,exp:'Connective tissue is defined by having cells embedded in an extracellular matrix (ECM) — which may be liquid (blood plasma), gel-like (cartilage), or mineralized (bone).'},
+  ]
+},
+
+// ─────────────────────────────────────────────
+// LESSON 2
+// ─────────────────────────────────────────────
+{
+  accent:'#3fb950',
+  grad:'linear-gradient(135deg,#3fb950,#1a7f37)',
+  num:'Lesson 2',
+  title:'Perpetuation of Life — Animals & Plants',
+  tagline:'How organisms reproduce, disperse, and ensure the survival of their species across generations.',
+  concepts:[
+    {t:'Sexual Reproduction',p:"Involves the fusion of two haploid gametes (sperm + egg) to form a diploid zygote. Produces genetic variation through meiosis (crossing over, independent assortment) and random fertilization — the raw material for evolution and adaptation."},
+    {t:'Asexual Reproduction',p:"One parent produces offspring genetically identical to itself (clones). Methods include binary fission (bacteria), budding (hydra, yeast), fragmentation (planaria, starfish), spore formation (ferns, fungi), and vegetative propagation (plants). Fast and energy-efficient but produces no variation."},
+    {t:'Meiosis vs Mitosis',p:"Mitosis: one division → 2 identical diploid cells (growth, repair, asexual reproduction). Meiosis: two divisions → 4 genetically unique haploid cells (gamete formation). Key events in meiosis I: homologous chromosomes pair up (synapsis) and exchange segments (crossing over)."},
+    {t:'Pollination',p:"Transfer of pollen from the anther (male) to the stigma (female) of a flower. Self-pollination occurs within the same flower; cross-pollination between different plants (carried by wind, water, insects, birds, or bats) promotes genetic diversity."},
+    {t:'Fertilization in Flowering Plants',p:"After pollen lands on stigma, it grows a pollen tube down through the style. The sperm nucleus travels down the tube and fertilizes the egg cell inside the ovule, forming a zygote → seed. Double fertilization in angiosperms also forms endosperm (seed food)."},
+    {t:'Seed Dispersal',p:"Seeds move away from the parent plant to reduce competition. Mechanisms: wind (winged/feathery, e.g., dandelion), water (buoyant, e.g., coconut), animals (eaten and excreted, or attached to fur), explosive mechanisms (touch-me-not/Impatiens)."},
+    {t:'Animal Reproductive Strategies',p:"Oviparous: eggs hatch outside (fish, reptiles, birds). Viviparous: live birth with placenta (most mammals). Ovoviviparous: eggs hatch inside the mother (some sharks, snakes). R-strategists produce many small offspring with little care (fish); K-strategists produce few offspring with high parental investment (elephants)."},
+    {t:'Plant Asexual Reproduction',p:"Runners/stolons (strawberry), rhizomes (ginger), bulbs (onion, garlic), tubers (potato — each eye is a bud), corms (taro), suckers (banana), and cuttings. Humans exploit these for agriculture (grafting, tissue culture)."},
+  ],
+  terms:[
+    {n:'Gamete',d:'Reproductive cell with a haploid (n) chromosome set. In animals: sperm (male), egg/ovum (female).'},
+    {n:'Zygote',d:'Fertilized egg; diploid (2n) cell formed by the union of two gametes — the first cell of a new organism.'},
+    {n:'Haploid (n)',d:'Having one set of chromosomes. Human gametes have 23 chromosomes.'},
+    {n:'Diploid (2n)',d:'Having two sets of chromosomes (one from each parent). Human body cells have 46 chromosomes.'},
+    {n:'Meiosis',d:'Cell division producing 4 genetically unique haploid cells. Occurs in reproductive organs (gonads/anthers/ovaries).'},
+    {n:'Mitosis',d:'Cell division producing 2 genetically identical diploid cells. Used in growth, repair, and asexual reproduction.'},
+    {n:'Crossing Over',d:'Exchange of DNA segments between homologous chromosomes during meiosis I; increases genetic variation.'},
+    {n:'Pollination',d:'Transfer of pollen (male gametophyte) from anther to stigma; precedes fertilization in flowering plants.'},
+    {n:'Germination',d:'The sprouting of a seed; requires adequate water, oxygen, and suitable temperature.'},
+    {n:'Vegetative Propagation',d:'Asexual reproduction in plants using existing plant structures: runners, bulbs, tubers, rhizomes, or cuttings.'},
+    {n:'Budding',d:'Asexual reproduction where a new organism grows as an outgrowth of the parent (e.g., hydra, yeast).'},
+    {n:'Fragmentation',d:'Asexual reproduction where the organism breaks into pieces; each piece grows into a new individual (e.g., starfish, planaria).'},
+    {n:'Binary Fission',d:'Asexual reproduction in prokaryotes (bacteria): the cell duplicates its DNA and splits into two.'},
+    {n:'Endosperm',d:'Nutrient-rich tissue in angiosperm seeds that feeds the developing embryo (formed by double fertilization).'},
+    {n:'Oviparous',d:'Reproducing by laying eggs that develop and hatch outside the mother\'s body (birds, most reptiles, fish).'},
+    {n:'Viviparous',d:'Giving birth to live young that developed inside the mother, usually with a placenta (most mammals).'},
+  ],
+  tables:[
+    {
+      title:'Sexual vs Asexual Reproduction',
+      heads:['Feature','Sexual Reproduction','Asexual Reproduction'],
+      rows:[
+        ['Number of parents','Two (usually)','One'],
+        ['Genetic variation','Yes (high)','No (clones)'],
+        ['Speed','Slower (finding mate)','Faster'],
+        ['Energy cost','High','Low'],
+        ['Adaptation potential','Higher','Lower'],
+        ['Process','Meiosis + fertilization','Mitosis or direct splitting'],
+        ['Examples','Humans, flowering plants','Bacteria, hydra, planaria, potato'],
+      ]
+    },
+    {
+      title:'Seed Dispersal Methods',
+      heads:['Method','Mechanism','Plant Examples'],
+      rows:[
+        ['Wind','Wings, plumes, or very light seeds','Dandelion, maple, pine'],
+        ['Water','Buoyant husks or waterproof coats','Coconut, water lily'],
+        ['Animal (internal)','Fleshy fruits eaten; seeds excreted','Apple, mango, tomato'],
+        ['Animal (external)','Hooks or sticky coats attach to fur/feathers','Burdock, grass burrs'],
+        ['Explosive','Seed pod bursts open forcefully','Impatiens, pea, squirting cucumber'],
+      ]
+    }
+  ],
+  processes:[
+    {label:'Sexual Reproduction in Plants',steps:['Pollen produced','→','Pollination','→','Pollen tube grows','→','Fertilization','→','Zygote/Seed','→','Germination','→','New plant']},
+    {label:'Meiosis Overview',steps:['Diploid cell (2n)','→','DNA replication','→','Meiosis I (homologs separate)','→','Meiosis II (chromatids separate)','→','4 haploid cells (n)']}
+  ],
+  callouts:[
+    '<b>Crossing over</b> happens during Prophase I of meiosis, when homologous chromosomes pair up (synapsis) and exchange DNA segments — this is the major source of genetic variation.',
+    '<b>Double fertilization</b> is unique to flowering plants (angiosperms): one sperm fertilizes the egg (→ zygote), and a second sperm fuses with polar nuclei (→ endosperm for seed nutrition).',
+    '<b>R vs K strategy:</b> R-strategists (fish, insects) = many offspring, little care. K-strategists (elephants, humans) = few offspring, lots of care.'
+  ],
+  quiz:[
+    {q:'Which type of reproduction produces offspring with the most genetic variation?',opts:['Budding','Binary fission','Sexual reproduction','Fragmentation'],ans:2,exp:'Sexual reproduction combines DNA from two parents through meiosis (crossing over, independent assortment) and random fertilization, creating unique offspring every time.'},
+    {q:'How many genetically unique cells does meiosis produce from one parent cell?',opts:['1','2','4','8'],ans:2,exp:'Meiosis undergoes two rounds of division (meiosis I and II) to produce 4 haploid cells, each genetically unique due to crossing over and independent assortment.'},
+    {q:'Which of the following is an example of vegetative propagation?',opts:['Fertilization of an egg cell','A potato growing from an "eye" bud','A dandelion seed carried by wind','A bee carrying pollen to a flower'],ans:1,exp:'Vegetative propagation is asexual reproduction using plant organs. A potato "eye" is a bud on a tuber that can grow into a complete new plant — genetically identical to the parent.'},
+    {q:'What is the ploidy of a zygote?',opts:['Haploid (n)','Diploid (2n)','Triploid (3n)','Tetraploid (4n)'],ans:1,exp:'A zygote is formed by the fusion of two haploid (n) gametes, resulting in a diploid (2n) cell with a full complement of chromosomes from both parents.'},
+    {q:'Crossing over during meiosis increases genetic variation by:',opts:['Duplicating chromosomes','Exchanging DNA segments between homologous chromosomes','Separating sister chromatids','Skipping mitosis'],ans:1,exp:'During Prophase I of meiosis, homologous chromosomes pair up and physically exchange segments (crossing over/recombination), shuffling alleles to create new combinations.'},
+    {q:'A coconut floating across the ocean and sprouting on a new island is an example of seed dispersal by:',opts:['Wind','Water','Animal ingestion','Explosive mechanism'],ans:1,exp:'Coconuts have a buoyant, waterproof husk that allows them to float in the ocean for months without losing viability — an adaptation for water dispersal.'},
+    {q:'Which reproductive strategy is most likely used by an organism that produces thousands of eggs with no parental care?',opts:['K-strategy','Viviparous','R-strategy','Ovoviviparous'],ans:2,exp:'R-strategists produce large numbers of offspring with minimal parental investment, relying on sheer numbers for species survival. Fish and most invertebrates follow this strategy.'},
+    {q:'Double fertilization, unique to flowering plants, results in:',opts:['Two zygotes','A zygote and endosperm tissue','A clone and a gamete','Two seeds per pollen grain'],ans:1,exp:'In angiosperms, one sperm fertilizes the egg (→ zygote/embryo) and a second sperm fuses with the two polar nuclei (→ triploid endosperm) that will nourish the developing embryo.'},
+    {q:'What is the key difference between mitosis and meiosis?',opts:['Mitosis produces 4 cells; meiosis produces 2 cells','Mitosis produces haploid cells; meiosis produces diploid cells','Mitosis produces 2 identical diploid cells; meiosis produces 4 unique haploid cells','They are the same process with different names'],ans:2,exp:'Mitosis: 1 cell → 2 identical diploid cells (used for growth/repair). Meiosis: 1 cell → 4 genetically unique haploid cells (used for gamete/spore production).'},
+    {q:'Which part of a flower produces pollen?',opts:['Stigma','Style','Anther','Ovule'],ans:2,exp:'The anther is the male reproductive part of the flower, located at the top of the stamen. It produces pollen grains containing the male gametophyte.'},
+    {q:'A yeast cell producing a small outgrowth that develops into a new cell is called:',opts:['Fragmentation','Binary fission','Budding','Sporulation'],ans:2,exp:'Budding is a form of asexual reproduction where a new organism grows as an outgrowth (bud) from the parent. Yeast and hydra reproduce this way.'},
+    {q:'Which of the following is viviparous?',opts:['Chicken','Sea turtle','Dolphin','Salmon'],ans:2,exp:'Dolphins are mammals and give birth to live young through vivipary. The embryo develops inside the mother with nutrient supply via a placenta.'},
+    {q:'What conditions are generally needed for seed germination?',opts:['Salt water, darkness, and cold temperature','Water, oxygen, and suitable temperature','Only sunlight and water','Soil, fire, and wind'],ans:1,exp:'Seeds germinate when they receive adequate water (to activate enzymes), oxygen (for cellular respiration), and suitable temperature. Light requirements vary by species.'},
+    {q:'Planaria (flatworms) can be cut in half and each piece grows into a complete worm. This is:',opts:['Budding','Regeneration / fragmentation','Binary fission','Sporulation'],ans:1,exp:'Fragmentation/regeneration allows organisms like planaria, starfish, and some annelids to grow new individuals from body fragments — an efficient form of asexual reproduction.'},
+    {q:'Which process in the pollen tube delivers sperm to the egg inside the ovule?',opts:['Osmosis','Meiosis','Pollen tube growth','Cross-pollination'],ans:2,exp:'After a pollen grain lands on the stigma, it germinates and grows a pollen tube through the style. The sperm nucleus travels down this tube to reach and fertilize the egg inside the ovule.'},
+    {q:'Which of the following is an example of cross-pollination?',opts:['A flower\'s pollen falls onto its own stigma','Wind carries pollen from one apple tree to another apple tree','A plant reproduces via runners','A seed germinates in the soil'],ans:1,exp:'Cross-pollination occurs when pollen from one flower is transferred to the stigma of a different plant of the same species, increasing genetic diversity.'},
+    {q:'Strawberries produce long horizontal stems that grow new plants at their tips. These stems are called:',opts:['Rhizomes','Tubers','Runners (stolons)','Bulbs'],ans:2,exp:'Runners (stolons) are horizontal stems that grow along the ground. Where they touch the soil, they form new plants — a common form of vegetative propagation in strawberries.'},
+    {q:'What is the advantage of asexual reproduction over sexual reproduction?',opts:['Produces genetically diverse offspring','Allows faster colonization of environments without a mate','Increases adaptability to new environments','Creates offspring better suited for disease resistance'],ans:1,exp:'Asexual reproduction allows a single organism to quickly produce many offspring without expending energy finding a mate. This is advantageous in stable, favorable environments.'},
+    {q:'In oviparous animals, embryos develop:',opts:['Inside the mother with a placenta','Inside eggs within the mother\'s body that hatch internally','In eggs laid outside the mother\'s body','By budding off the parent'],ans:2,exp:'Oviparous animals lay eggs that develop outside the mother\'s body. The embryo receives nutrition from the yolk inside the egg. Birds, most reptiles, and most fish are oviparous.'},
+    {q:'Which event marks the END of meiosis I?',opts:['Sister chromatids separate','Homologous chromosomes separate','DNA replication occurs','Zygote forms'],ans:1,exp:'Meiosis I separates homologous chromosome pairs (one from each parent), reducing the chromosome number from diploid to haploid. Meiosis II then separates the sister chromatids.'},
+  ]
+},
+
+// ─────────────────────────────────────────────
+// LESSON 3
+// ─────────────────────────────────────────────
+{
+  accent:'#e3b341',
+  grad:'linear-gradient(135deg,#e3b341,#9e6a03)',
+  num:'Lesson 3',
+  title:'My Genes Control My Traits',
+  tagline:"From the double helix to your eye color — how DNA encodes, inherits, and expresses traits.",
+  concepts:[
+    {t:'DNA Structure',p:"Deoxyribonucleic acid is a double helix of nucleotide units. Each nucleotide has: (1) a deoxyribose sugar, (2) a phosphate group, and (3) a nitrogenous base. Base pairing rules: Adenine (A) bonds with Thymine (T); Guanine (G) bonds with Cytosine (C). The two strands are antiparallel."},
+    {t:'Genes and Alleles',p:"A gene is a specific segment of DNA on a chromosome that codes for a protein/trait. Each gene may have multiple versions called alleles. Humans have two alleles for most genes — one inherited from each parent. Dominant alleles (uppercase) mask recessive alleles (lowercase) when both are present."},
+    {t:"Mendel's Laws",p:"Law of Segregation: during meiosis, the two alleles for each trait separate so each gamete carries only one allele. Law of Independent Assortment: genes on different chromosomes are inherited independently of each other (does not apply to linked genes on the same chromosome)."},
+    {t:'Punnett Square',p:"A grid used to predict offspring genotype and phenotype ratios. A monohybrid cross (one trait) uses a 2×2 grid. A dihybrid cross (two traits) uses a 4×4 grid. The classic 3:1 phenotype ratio results from crossing two heterozygous parents (Aa × Aa)."},
+    {t:'Non-Mendelian Inheritance',p:"(1) Incomplete dominance: heterozygote has a blended phenotype (red × white = pink, e.g., snapdragon). (2) Codominance: both alleles are fully expressed (e.g., AB blood type in ABO system, roan coat in horses). (3) Polygenic inheritance: multiple genes control one trait (e.g., human height, skin color) producing a continuous range of phenotypes."},
+    {t:'Protein Synthesis',p:"Step 1 — Transcription: in the nucleus, DNA is used as a template to make mRNA (messenger RNA). Step 2 — Translation: at the ribosome in the cytoplasm, mRNA codons (3-base sequences) are read; tRNA delivers amino acids that are joined into a polypeptide/protein."},
+    {t:'Mutations',p:"A mutation is any change in the DNA sequence. Point mutations: substitution, insertion, or deletion of a single base. Chromosomal mutations: inversions, translocations, duplications, deletions of large DNA segments. Mutations may be beneficial (new adaptation), neutral, or harmful (genetic disorders)."},
+    {t:'Sex-Linked Traits',p:"Genes on sex chromosomes (X or Y). Humans: females = XX, males = XY. X-linked recessive traits (e.g., color blindness, hemophilia) are more common in males because they have only one X chromosome — a single recessive allele is expressed without a dominant allele to mask it."},
+  ],
+  terms:[
+    {n:'Genotype',d:'The actual allele combination of an organism for a trait, e.g., BB, Bb, or bb.'},
+    {n:'Phenotype',d:'The observable characteristic produced by the genotype, influenced by environment, e.g., brown eyes.'},
+    {n:'Homozygous',d:'Having two identical alleles for a gene: homozygous dominant (BB) or homozygous recessive (bb).'},
+    {n:'Heterozygous',d:'Having two different alleles for a gene (Bb); the dominant allele is expressed.'},
+    {n:'Dominant Allele',d:'Allele expressed in the phenotype whether homozygous or heterozygous (written in uppercase, e.g., B).'},
+    {n:'Recessive Allele',d:'Allele expressed only when two copies are present (bb); masked by dominant allele in heterozygotes.'},
+    {n:'Chromosome',d:'Thread-like structure of DNA + proteins (histones) in the nucleus. Humans have 46 chromosomes in 23 pairs.'},
+    {n:'Locus',d:'The specific location of a gene on a chromosome.'},
+    {n:'Codon',d:'A sequence of three mRNA bases that codes for one amino acid during translation.'},
+    {n:'Transcription',d:'Synthesis of mRNA from a DNA template in the nucleus (DNA → mRNA).'},
+    {n:'Translation',d:'Synthesis of a protein from mRNA instructions at the ribosome (mRNA → protein).'},
+    {n:'Mutation',d:'Any change in the DNA nucleotide sequence; source of new alleles and genetic variation.'},
+    {n:'Incomplete Dominance',d:'Neither allele is fully dominant; heterozygote shows a blended intermediate phenotype.'},
+    {n:'Codominance',d:'Both alleles are fully and simultaneously expressed in the heterozygote (e.g., AB blood type).'},
+    {n:'Polygenic Trait',d:'Trait controlled by two or more genes, showing continuous variation in the population (e.g., height, skin color).'},
+    {n:'Sex-Linked Trait',d:'Trait encoded on a sex chromosome (usually X); expression differs between males and females.'},
+  ],
+  tables:[
+    {
+      title:'Inheritance Patterns',
+      heads:['Pattern','Heterozygote Phenotype','Example'],
+      rows:[
+        ['Complete dominance','Dominant phenotype only','Brown × blue eyes → Brown'],
+        ['Incomplete dominance','Blended / intermediate','Red × white snapdragon → Pink'],
+        ['Codominance','Both phenotypes expressed','Type A × Type B blood → Type AB'],
+        ['Polygenic','Continuous range','Skin color, height, eye color intensity'],
+        ['Sex-linked','Males more affected (X-linked recessive)','Color blindness, hemophilia'],
+      ]
+    },
+    {
+      title:'Monohybrid Cross: Aa × Aa',
+      heads:['Offspring','Genotype','Phenotype'],
+      rows:[
+        ['25%','AA','Dominant phenotype (homozygous)'],
+        ['50%','Aa','Dominant phenotype (heterozygous)'],
+        ['25%','aa','Recessive phenotype'],
+        ['Ratio','3:1 phenotype','1:2:1 genotype'],
+      ]
+    }
+  ],
+  processes:[
+    {label:'Protein Synthesis',steps:['DNA (gene)','→','Transcription (nucleus)','→','mRNA','→','Translation (ribosome)','→','Polypeptide / Protein','→','Trait expressed']}
+  ],
+  callouts:[
+    '<b>Mendel\'s Law of Segregation:</b> Each organism has two alleles per gene; these separate during meiosis so each gamete carries only one allele.',
+    '<b>Dihybrid ratio:</b> A dihybrid cross (AaBb × AaBb) yields a 9:3:3:1 phenotype ratio for two independently assorting genes.',
+    '<b>X-linked recessive:</b> Males (XY) only need ONE copy of the recessive allele on the X chromosome to express the trait; females need two copies — that\'s why color blindness is far more common in males.'
+  ],
+  quiz:[
+    {q:'What does the term "genotype" refer to?',opts:['The physical appearance of an organism','The actual allele combination of an organism','The environment\'s influence on traits','The protein produced by a gene'],ans:1,exp:'Genotype refers to the specific alleles an organism carries for a gene (e.g., BB, Bb, bb), while phenotype is the observable trait resulting from that genotype.'},
+    {q:'In a cross between two heterozygous parents (Bb × Bb), what is the expected phenotype ratio?',opts:['1:1','1:2:1','3:1','1:3'],ans:2,exp:'A monohybrid cross Bb × Bb yields BB:Bb:bb = 1:2:1 genotype ratio. Since B is dominant, BB and Bb show the dominant phenotype — giving a 3 dominant : 1 recessive phenotype ratio.'},
+    {q:'An organism with genotype "bb" is described as:',opts:['Heterozygous dominant','Homozygous dominant','Homozygous recessive','Codominant'],ans:2,exp:'"bb" means both alleles are the same recessive allele — homozygous recessive. This organism will show the recessive phenotype.'},
+    {q:'Which base pairs with Adenine (A) in a DNA double helix?',opts:['Guanine','Cytosine','Thymine','Uracil'],ans:2,exp:'In DNA, base pairing follows: A-T (adenine bonds with thymine) and G-C (guanine bonds with cytosine). Uracil is found in RNA, not DNA.'},
+    {q:'A red flower (R¹R¹) crossed with a white flower (R²R²) produces all pink flowers. This is an example of:',opts:['Codominance','Complete dominance','Incomplete dominance','Polygenic inheritance'],ans:2,exp:'Incomplete dominance produces a blended intermediate phenotype in the heterozygote. Neither allele is fully dominant, so R¹R² gives pink instead of red or white.'},
+    {q:'In the ABO blood type system, a person with genotype Iᴬ Iᴮ has blood type AB. This pattern is called:',opts:['Incomplete dominance','Polygenic inheritance','Codominance','Sex-linked inheritance'],ans:2,exp:'Codominance occurs when both alleles are simultaneously and fully expressed. Type AB blood shows both A and B antigens on red blood cells — neither allele masks the other.'},
+    {q:'During which stage of meiosis does crossing over (genetic recombination) occur?',opts:['Meiosis II — Anaphase','Meiosis I — Telophase','Meiosis I — Prophase I','Meiosis II — Metaphase II'],ans:2,exp:'Crossing over occurs during Prophase I of meiosis, when homologous chromosomes pair up (synapsis) and exchange DNA segments at points called chiasmata.'},
+    {q:'What happens during TRANSCRIPTION in protein synthesis?',opts:['tRNA delivers amino acids to the ribosome','mRNA is read to build a polypeptide','DNA is used as a template to make mRNA in the nucleus','DNA replicates itself exactly'],ans:2,exp:'Transcription is the process of synthesizing mRNA from a DNA template. It occurs in the nucleus, where RNA polymerase reads the DNA strand and builds a complementary mRNA strand.'},
+    {q:'A sequence of three mRNA bases that codes for one amino acid is called a:',opts:['Gene','Codon','Allele','Nucleotide'],ans:1,exp:'A codon is a triplet of mRNA nucleotides (e.g., AUG, UUU). Each codon specifies one of the 20 amino acids (or a start/stop signal). The ribosome reads codons during translation.'},
+    {q:'Color blindness is an X-linked recessive trait. Why are males more commonly color blind than females?',opts:['Males have more red blood cells','Males have only one X chromosome; one recessive allele is enough to express the trait','Females carry the gene on the Y chromosome','Males are exposed to more sunlight'],ans:1,exp:'Males (XY) have only one X chromosome. If that X carries the color blindness allele, there is no second X to provide a dominant allele to mask it — so the trait is expressed. Females need two recessive alleles (one on each X).'},
+    {q:'Which of the following traits shows POLYGENIC inheritance?',opts:['ABO blood type (controlled by one gene locus)','Huntington\'s disease (one dominant allele)','Human skin color','Attached vs free earlobes'],ans:2,exp:'Skin color is controlled by multiple genes (polygenic), producing a continuous range of phenotypes from very light to very dark. Most quantitative traits — height, weight, IQ — are polygenic.'},
+    {q:'Mendel\'s Law of Independent Assortment states that:',opts:['Alleles for one gene are always inherited together','Genes on different chromosomes are inherited independently of each other','All offspring will look like their parents','Dominant alleles mask recessive alleles'],ans:1,exp:'The Law of Independent Assortment applies to genes located on different (non-homologous) chromosomes. During meiosis I, each chromosome pair lines up independently — so which allele goes into the gamete for one gene does not affect another gene\'s allele.'},
+    {q:'A point mutation where one base is replaced by another is called a:',opts:['Insertion','Deletion','Substitution','Translocation'],ans:2,exp:'A substitution (base substitution) replaces one nucleotide with another. It may change the amino acid coded for (missense), code for the same amino acid (silent), or introduce a stop codon (nonsense).'},
+    {q:'Which structure in the cell is responsible for translation?',opts:['Nucleus','Ribosome','Mitochondria','Golgi apparatus'],ans:1,exp:'Translation occurs at ribosomes, which may be free in the cytoplasm or attached to the rough endoplasmic reticulum. The ribosome reads mRNA codons and uses tRNA to assemble the polypeptide chain.'},
+    {q:'If a parent is Aa, what alleles can their gametes contain?',opts:['AA only','aa only','A or a (50% each)','Aa only'],ans:2,exp:'By Mendel\'s Law of Segregation, the two alleles separate during meiosis. An Aa parent produces gametes that are 50% carrying allele A and 50% carrying allele a.'},
+    {q:'Which describes a HETEROZYGOUS organism?',opts:['BB — two identical dominant alleles','bb — two identical recessive alleles','Bb — one dominant and one recessive allele','No alleles for the trait'],ans:2,exp:'Heterozygous means having two DIFFERENT alleles for a gene (e.g., Bb). The dominant allele is expressed in the phenotype, but the recessive allele is still present in the genotype.'},
+    {q:'What is the genetic makeup of each normal human somatic (body) cell?',opts:['23 chromosomes (haploid)','46 chromosomes (diploid)','92 chromosomes (tetraploid)','23 pairs of X chromosomes'],ans:1,exp:'Normal human somatic (body) cells are diploid — 46 chromosomes in 23 pairs. Gametes (sperm and egg) are haploid — 23 chromosomes each. The union of two gametes restores the diploid number.'},
+    {q:'A trait controlled by genes on the X chromosome is called:',opts:['Autosomal dominant','Autosomal recessive','Sex-linked','Polygenic'],ans:2,exp:'Sex-linked (X-linked) traits are encoded on the X chromosome. Since males have only one X, they are more frequently affected by X-linked recessive disorders like color blindness and hemophilia A.'},
+    {q:'The observable physical characteristic of an organism is its:',opts:['Genotype','Allele','Phenotype','Locus'],ans:2,exp:'Phenotype is what we can observe — eye color, height, blood type, behavior. It is determined by the genotype, but can also be influenced by environmental factors.'},
+    {q:'A dihybrid cross (AaBb × AaBb) produces a phenotype ratio of:',opts:['1:2:1','3:1','9:3:3:1','1:1:1:1'],ans:2,exp:'When two independently assorting genes are crossed in a dihybrid, the 16-box Punnett square yields a 9:3:3:1 phenotype ratio: 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb.'},
+  ]
+},
+
+// ─────────────────────────────────────────────
+// LESSON 4
+// ─────────────────────────────────────────────
+{
+  accent:'#f07178',
+  grad:'linear-gradient(135deg,#f07178,#b91c1c)',
+  num:'Lesson 4',
+  title:'Life Always Finds a Way',
+  tagline:'Evolution, natural selection, and the mechanisms that generate the staggering diversity of life.',
+  concepts:[
+    {t:'Natural Selection',p:"Darwin's mechanism of evolution: individuals with heritable traits better suited to their environment survive and reproduce more (differential reproductive success). Over generations, favorable alleles become more common in the population. Key requirements: variation, heritability, differential survival/reproduction."},
+    {t:'Types of Natural Selection',p:"(1) Directional: one extreme phenotype is favored (e.g., increasing antibiotic resistance). (2) Stabilizing: intermediate phenotypes favored; extremes selected against (e.g., human birth weight). (3) Disruptive: both extremes favored over the intermediate (can lead to speciation)."},
+    {t:'Adaptation',p:"An inherited trait that increases an organism's fitness in its environment. Structural adaptations: physical features (thick fur, streamlined body). Physiological adaptations: internal processes (concentrated urine in desert animals). Behavioral adaptations: actions (migration, hibernation, camouflage behavior)."},
+    {t:'Evidence for Evolution',p:"(1) Fossil record: documents changes over geological time. (2) Comparative anatomy: homologous structures (shared ancestry), analogous structures (convergent evolution), vestigial structures (reduced ancestral structures). (3) Embryology: vertebrate embryos look similar early on. (4) Biogeography: species distributions match evolutionary history. (5) Molecular biology: DNA/protein similarities reflect common ancestry."},
+    {t:'Mechanisms of Evolution',p:"Natural selection (environment-driven), genetic drift (random changes in small populations — bottleneck and founder effects), gene flow (alleles move between populations via migration), mutation (new alleles arise), sexual selection (traits increase mating success, e.g., peacock tail)."},
+    {t:'Speciation',p:"Formation of new species occurs when populations become reproductively isolated and diverge over time. Allopatric speciation: geographic barrier separates populations (e.g., Grand Canyon squirrels). Sympatric speciation: new species form in the same area (e.g., polyploidy in plants, host-specific insects)."},
+    {t:'Hardy-Weinberg Equilibrium',p:"A theoretical model stating that allele frequencies in a population remain constant in the ABSENCE of evolution. Conditions: no mutation, no gene flow, large population, random mating, no natural selection. Deviations from equilibrium indicate evolution is occurring."},
+    {t:'Mass Extinctions and Biodiversity',p:"Five major mass extinctions in Earth's history (e.g., K-Pg event 66 million years ago wiped out non-avian dinosaurs). After extinctions, surviving lineages diversify rapidly (adaptive radiation). Biodiversity loss today is considered by scientists a sixth mass extinction driven by human activity."},
+  ],
+  terms:[
+    {n:'Evolution',d:'Change in the heritable characteristics (allele frequencies) of a population over generations.'},
+    {n:'Fitness',d:'An organism\'s ability to survive and reproduce in its environment relative to others.'},
+    {n:'Natural Selection',d:'Process by which heritable traits that increase survival/reproduction become more common over generations.'},
+    {n:'Adaptation',d:'Heritable trait that increases an organism\'s fitness in a specific environment.'},
+    {n:'Homologous Structures',d:'Anatomically similar structures in different species derived from a common ancestor (e.g., human arm, bat wing, whale flipper).'},
+    {n:'Analogous Structures',d:'Structures with similar function but different evolutionary origin (e.g., bird wing vs insect wing).'},
+    {n:'Vestigial Structures',d:'Reduced, non-functional remnants of structures that served a purpose in an ancestor (e.g., human appendix, whale pelvic bones).'},
+    {n:'Genetic Drift',d:'Random changes in allele frequency in a population, especially in small populations; not driven by selection.'},
+    {n:'Bottleneck Effect',d:'Genetic drift after a drastic population reduction; loss of genetic variation.'},
+    {n:'Founder Effect',d:'Genetic drift when a small group colonizes a new area; new population has less diversity than the original.'},
+    {n:'Gene Flow',d:'Transfer of alleles between populations through migration; can increase or decrease genetic variation.'},
+    {n:'Speciation',d:'Formation of new species when populations become reproductively isolated and diverge genetically.'},
+    {n:'Reproductive Isolation',d:'When populations can no longer interbreed to produce fertile offspring; prerequisite for speciation.'},
+    {n:'Allopatric Speciation',d:'Speciation caused by a geographic barrier that prevents gene flow between populations.'},
+    {n:'Convergent Evolution',d:'Unrelated species independently evolving similar traits in response to similar environments (produces analogous structures).'},
+    {n:'Adaptive Radiation',d:'Rapid diversification of one ancestral lineage into many species occupying different ecological niches.'},
+  ],
+  tables:[
+    {
+      title:'Types of Adaptations',
+      heads:['Type','Definition','Example'],
+      rows:[
+        ['Structural','Physical body feature','Thick fur of polar bears; streamlined body of dolphins'],
+        ['Physiological','Internal body process','Camel concentrates urine to conserve water'],
+        ['Behavioral','Actions or activities','Bird migration; bear hibernation; octopus camouflage'],
+        ['Camouflage','Blending with environment','Leaf-tailed gecko; arctic fox white fur in winter'],
+        ['Mimicry','Resembling another organism','Viceroy butterfly mimics toxic monarch butterfly'],
+      ]
+    },
+    {
+      title:'Evidence for Evolution',
+      heads:['Evidence','What It Shows','Example'],
+      rows:[
+        ['Fossil record','Gradual change over time','Horse fossil series shows leg lengthening over millions of years'],
+        ['Homologous structures','Common ancestry','Human arm, bat wing, whale flipper — same bones, different functions'],
+        ['Analogous structures','Convergent evolution','Shark fin vs dolphin fin — similar shape, different ancestry'],
+        ['Vestigial structures','Ancestral traits reduced','Human appendix; snake pelvic bones; flightless bird wings'],
+        ['Embryology','Early developmental similarity','Human, fish, and chicken embryos look similar in early stages'],
+        ['Molecular biology','DNA similarity = relatedness','Humans and chimps share ~98.7% of DNA sequence'],
+      ]
+    }
+  ],
+  processes:[
+    {label:'Natural Selection Process',steps:['Population variation','→','Environmental pressure','→','Differential survival','→','Reproduction','→','Allele frequency changes','→','Population adapts']}
+  ],
+  callouts:[
+    '<b>Evolution acts on populations, not individuals.</b> An individual cannot evolve during its lifetime — it either survives to reproduce or it doesn\'t. The POPULATION changes over generations.',
+    '<b>Natural selection requires heritable variation.</b> If a trait cannot be passed to offspring, it cannot be "selected" for. Mutations are the ultimate source of new heritable variation.',
+    '<b>Homologous vs Analogous:</b> Homologous = same structure, different function = common ancestor. Analogous = different structure, same function = convergent evolution (no common ancestor).'
+  ],
+  quiz:[
+    {q:'Which of the following is the BEST definition of evolution?',opts:['An individual organism changing during its lifetime','A change in the heritable characteristics (allele frequencies) of a population over generations','Organisms becoming more complex over time','The process by which organisms produce offspring'],ans:1,exp:'Evolution is a change in allele frequencies in a POPULATION over generations. It acts on populations, not individuals. Individual organisms do not evolve — their genes do not change after conception.'},
+    {q:'What are the THREE requirements for natural selection to occur?',opts:['Mutation, gene flow, and genetic drift','Variation, heritability, and differential reproductive success','Large populations, random mating, and no mutation','Fossils, embryology, and molecular evidence'],ans:1,exp:'Natural selection requires: (1) heritable variation in traits, (2) variation must be heritable (genetic), and (3) some variants must survive and reproduce better than others (differential fitness).'},
+    {q:'A human arm, a bat wing, and a whale flipper are considered homologous structures because they:',opts:['Perform the same function','Are made of the same material','Share a common evolutionary ancestor and similar bone structure','Evolved independently in different lineages'],ans:2,exp:'Homologous structures share similar anatomical structure (same bones: humerus, radius, ulna) derived from a common ancestor — even though they now serve different functions in different species.'},
+    {q:'The human appendix is considered vestigial because it:',opts:['Performs the function of digestion','Is larger than needed for its function','Is a reduced, non-functional remnant of a structure useful in ancestral species','Was recently evolved as a new structure'],ans:2,exp:'Vestigial structures are evolutionary remnants — once functional in ancestors but now reduced. The human appendix is thought to be a remnant of a larger cecum used by herbivorous ancestors to digest plant cellulose.'},
+    {q:'A bird\'s wing and an insect\'s wing perform the same function but evolved independently in unrelated lineages. These are:',opts:['Homologous structures','Vestigial structures','Analogous structures','Identical structures'],ans:2,exp:'Analogous structures share similar FUNCTION but NOT common ancestry. They evolved independently through convergent evolution — different solutions to the same environmental challenge.'},
+    {q:'Genetic drift is most significant in:',opts:['Large, stable populations','Small populations','Populations with high gene flow','Populations under strong natural selection'],ans:1,exp:'Genetic drift — random changes in allele frequency — has the greatest effect in small populations, where chance events can dramatically alter allele frequencies or eliminate alleles entirely.'},
+    {q:'When a small group of individuals colonizes a new area and founds a new population, the resulting loss of genetic variation is called:',opts:['Bottleneck effect','Natural selection','Adaptive radiation','The founder effect'],ans:3,exp:'The founder effect occurs when a small subset of individuals establishes a new population. The founders carry only a fraction of the original population\'s genetic variation, so the new population has reduced diversity.'},
+    {q:'Allopatric speciation requires:',opts:['A geographic barrier separating populations','Populations living in the same area','Polyploidy in plants','A change in mating behavior only'],ans:0,exp:'Allopatric speciation (allo = "different," patric = "land") occurs when a geographic barrier (mountain range, river, ocean) physically separates populations, preventing gene flow and allowing them to diverge independently.'},
+    {q:'Which type of natural selection maintains the average phenotype in a population by selecting AGAINST extremes?',opts:['Directional selection','Disruptive selection','Stabilizing selection','Sexual selection'],ans:2,exp:'Stabilizing selection favors intermediate phenotypes and reduces variation. Example: human birth weight — babies that are too small or too large have reduced survival; medium-weight babies have the best outcomes.'},
+    {q:'The molecular evidence for evolution is based on the fact that:',opts:['All organisms look similar','Species that share a recent common ancestor have more similar DNA sequences','Mutations never change DNA','Proteins are identical in all species'],ans:1,exp:'DNA and protein sequences are compared across species. More similar sequences indicate a more recent common ancestor. Humans and chimps share ~98.7% DNA identity; humans and yeast share about 50% — reflecting our shared evolutionary history.'},
+    {q:'Gene flow between populations tends to:',opts:['Increase differences between populations','Make populations more genetically similar','Cause genetic drift','Produce new species'],ans:1,exp:'Gene flow — the movement of alleles between populations through migration — introduces alleles from one population to another, making the populations more genetically similar and preventing divergence.'},
+    {q:'The peacock\'s elaborate tail feathers increase visibility to predators but persist because they:',opts:['Provide camouflage','Help peacocks swim faster','Increase mating success through sexual selection','Have no evolutionary significance'],ans:2,exp:'Sexual selection favors traits that increase mating success, even at a survival cost. Peahens prefer males with more elaborate tails, so the trait persists — the mating advantage outweighs the predation risk.'},
+    {q:'Which event best describes the "bottleneck effect"?',opts:['A new species colonizing an island','A natural disaster killing most of a population, leaving few survivors','A large population migrating to a new territory','A mutation spreading rapidly through a population'],ans:1,exp:'The bottleneck effect is a severe reduction in population size caused by a catastrophic event (disease, natural disaster). The surviving population has a limited, often non-representative subset of the original gene pool.'},
+    {q:'Adaptive radiation refers to:',opts:['A species going extinct after a mass extinction','Rapid diversification of one lineage into many species filling different ecological niches','Random genetic changes in a small population','The gradual return of a species after near-extinction'],ans:1,exp:'Adaptive radiation occurs when one ancestral species rapidly diversifies into many species occupying different niches. Darwin\'s finches in the Galápagos evolved from a common ancestor into 15+ species with different beak shapes.'},
+    {q:'Which of the following is NOT a mechanism of evolution?',opts:['Natural selection','Genetic drift','Gene flow','Phenotypic plasticity'],ans:3,exp:'Phenotypic plasticity is an individual\'s ability to change phenotype in response to environment (e.g., tanning) — it is NOT heritable and does not change allele frequencies in a population, so it is not a mechanism of evolution.'},
+    {q:'What does the Hardy-Weinberg equilibrium model predict?',opts:['Allele frequencies will change rapidly','In the absence of evolutionary forces, allele frequencies remain constant across generations','All populations will eventually reach the same allele frequencies','Natural selection always leads to equilibrium'],ans:1,exp:'Hardy-Weinberg equilibrium states that allele frequencies remain constant when there is no mutation, gene flow, genetic drift, non-random mating, or natural selection. Real populations rarely meet all these conditions, so they are nearly always evolving.'},
+    {q:'Two species of birds live in the same forest. Large-beaked birds eat big seeds; small-beaked birds eat small seeds. Medium-beaked birds struggle. This is:',opts:['Stabilizing selection','Directional selection','Disruptive selection','Sexual selection'],ans:2,exp:'Disruptive selection favors individuals at BOTH extremes over intermediate phenotypes. When this is sustained, it can split one population into two distinct groups — potentially leading to speciation.'},
+    {q:'The observation that vertebrate embryos (fish, chicken, human) look remarkably similar in early developmental stages supports evolution through:',opts:['Fossil evidence','Analogous structures','Embryological evidence','Biogeography'],ans:2,exp:'Embryological similarities among vertebrates suggest they share common developmental pathways inherited from a common ancestor. Structures like gill slits and tails appear in all vertebrate embryos before being lost or modified.'},
+    {q:'Which of the following correctly describes convergent evolution?',opts:['Closely related species diverging into different niches','Unrelated species independently evolving similar features in similar environments','A single ancestral species splitting into two new species','Traits that have no current adaptive value'],ans:1,exp:'Convergent evolution occurs when unrelated species evolve similar adaptations in response to similar environmental pressures. Example: dolphins (mammals) and sharks (fish) have similar streamlined body shapes — evolved independently.'},
+    {q:'Antibiotic resistance in bacteria evolving rapidly in hospitals is best explained by:',opts:['Genetic drift in large populations','Lamarckian inheritance (use and disuse)','Natural selection acting on pre-existing genetic variation','Punctuated equilibrium only'],ans:2,exp:'Some bacteria in a population randomly carry mutations conferring resistance. Antibiotic treatment kills susceptible bacteria but leaves resistant ones. Resistant bacteria reproduce, passing resistance alleles to offspring — natural selection in action.'},
+  ]
+},
+
+// ─────────────────────────────────────────────
+// LESSON 5
+// ─────────────────────────────────────────────
+{
+  accent:'#c792ea',
+  grad:'linear-gradient(135deg,#c792ea,#6e40c9)',
+  num:'Lesson 5',
+  title:'Making Sense of Our Biological World',
+  tagline:'Classification systems, ecological relationships, and the interconnected web of life on Earth.',
+  concepts:[
+    {t:'Taxonomy and Classification',p:"Taxonomy is the science of naming, defining, and classifying organisms. The modern hierarchical system (Linnaeus, 18th century, updated since): Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species. Each level is more specific. Modern taxonomy uses evolutionary relationships (cladistics/phylogenetics) based on DNA evidence."},
+    {t:'The Three Domains',p:"Domain Bacteria: prokaryotes, no nucleus, cell wall of peptidoglycan. Domain Archaea: prokaryotes, no nucleus, found in extreme environments; cell walls lack peptidoglycan. Domain Eukarya: eukaryotes with membrane-bound nucleus — includes Kingdoms Protista, Fungi, Plantae, and Animalia."},
+    {t:'Binomial Nomenclature',p:"Two-part Latin naming system developed by Carl Linnaeus. Format: Genus species (e.g., Homo sapiens, Panthera leo). Rules: always italicized; genus capitalized, species lowercase. Provides a universal, unambiguous name regardless of language."},
+    {t:'Ecological Relationships',p:"Symbiosis: long-term relationship between species. Mutualism (+/+): both benefit (e.g., bees and flowers, clownfish and sea anemone). Commensalism (+/0): one benefits, other unaffected (e.g., barnacles on whale). Parasitism (+/−): parasite benefits at host's expense (e.g., tapeworm, tick). Predation (+/−): predator kills and eats prey. Competition (−/−): both harmed (interspecific or intraspecific)."},
+    {t:'Food Webs and Energy Flow',p:"Producers (autotrophs) capture energy. Primary consumers (herbivores) eat producers. Secondary consumers eat herbivores. Tertiary consumers eat secondary consumers. Decomposers break down all dead organisms. Energy transfer is only ~10% efficient per trophic level — 90% is lost as heat. Biomass pyramids are wider at the base."},
+    {t:'Biogeochemical Cycles',p:"Nutrients cycle through biotic and abiotic components. Carbon cycle: photosynthesis (CO₂ → organic matter) and respiration/decomposition (organic matter → CO₂). Nitrogen cycle: N₂ fixation by bacteria → nitrification → assimilation → denitrification. Water cycle: evaporation → condensation → precipitation → runoff. Phosphorus cycle: weathering of rocks → uptake by plants → decomposition (no gaseous phase)."},
+    {t:'Population Ecology',p:"Population growth: exponential (J-curve, unlimited resources) vs logistic (S-curve, limited by carrying capacity K). Limiting factors: density-dependent (disease, competition, predation — increase as population grows) vs density-independent (fires, floods, temperature — affect populations regardless of density)."},
+    {t:'Biodiversity and Conservation',p:"Biodiversity includes genetic diversity, species diversity, and ecosystem diversity. High biodiversity = more stable and resilient ecosystems. Threats: habitat destruction, invasive species, pollution, climate change, overexploitation. Conservation strategies: protected areas, captive breeding, restoration ecology, international agreements (CITES, Convention on Biological Diversity)."},
+  ],
+  terms:[
+    {n:'Taxonomy',d:'The science of naming, classifying, and grouping organisms into hierarchical categories based on shared characteristics.'},
+    {n:'Binomial Nomenclature',d:'Two-part scientific naming (Genus species) developed by Linnaeus; provides a universal name for each species.'},
+    {n:'Domain',d:'The highest and broadest taxonomic rank; three domains: Bacteria, Archaea, Eukarya.'},
+    {n:'Species',d:'The most specific taxonomic rank; a group of organisms that can interbreed and produce fertile offspring.'},
+    {n:'Ecosystem',d:'All biotic (living) organisms and abiotic (non-living) factors in a specific area, interacting as a system.'},
+    {n:'Mutualism',d:'Symbiotic relationship where BOTH species benefit (+/+). Example: bees pollinate flowers while obtaining nectar.'},
+    {n:'Commensalism',d:'Relationship where one species benefits and the other is neither harmed nor helped (+/0). Example: barnacles on a whale.'},
+    {n:'Parasitism',d:'Relationship where the parasite benefits at the expense of the host (+/−). Example: tapeworm in human intestine.'},
+    {n:'Producer (Autotroph)',d:'Organism that makes its own food via photosynthesis or chemosynthesis; forms the base of food chains.'},
+    {n:'Consumer (Heterotroph)',d:'Organism that obtains energy by eating other organisms (primary, secondary, tertiary consumers).'},
+    {n:'Decomposer',d:'Breaks down dead organic matter and returns nutrients to the ecosystem. Examples: fungi, bacteria.'},
+    {n:'Niche',d:'An organism\'s role in its ecosystem — what it eats, when it is active, where it lives, and how it interacts with others.'},
+    {n:'Carrying Capacity (K)',d:'The maximum population size an environment can sustainably support given available resources.'},
+    {n:'Food Web',d:'Interconnected network of feeding relationships (who eats whom) in an ecosystem; more realistic than a single food chain.'},
+    {n:'10% Rule',d:'Only ~10% of energy is transferred from one trophic level to the next; 90% is lost mainly as heat during metabolism.'},
+    {n:'Biodiversity',d:'The variety of life at genetic, species, and ecosystem levels; greater biodiversity = greater ecosystem stability.'},
+    {n:'Invasive Species',d:'Non-native species introduced to a new ecosystem that spreads rapidly and disrupts the native ecological balance.'},
+  ],
+  tables:[
+    {
+      title:'Ecological Relationships Summary',
+      heads:['Relationship','Species A','Species B','Example'],
+      rows:[
+        ['Mutualism','+ Benefit','+ Benefit','Bee & flower (pollination + nectar)'],
+        ['Commensalism','+ Benefit','0 Neutral','Barnacles on whale; egrets following cattle'],
+        ['Parasitism','+ Benefit','− Harm','Tapeworm in intestine; tick on dog'],
+        ['Predation','+ Benefit','− Harm','Lion & zebra; owl & mouse'],
+        ['Competition','− Harm','− Harm','Two plants competing for sunlight; lions & hyenas over prey'],
+        ['Amensalism','0 Neutral','− Harm','Penicillium mold killing nearby bacteria'],
+      ]
+    },
+    {
+      title:'Taxonomic Hierarchy (Human Example)',
+      heads:['Rank','Human Classification'],
+      rows:[
+        ['Domain','Eukarya'],
+        ['Kingdom','Animalia'],
+        ['Phylum','Chordata'],
+        ['Class','Mammalia'],
+        ['Order','Primates'],
+        ['Family','Hominidae'],
+        ['Genus','Homo'],
+        ['Species','Homo sapiens'],
+      ]
+    }
+  ],
+  processes:[
+    {label:'Energy Flow in an Ecosystem',steps:['Producers (plants)','→','Primary Consumers (herbivores)','→','Secondary Consumers','→','Tertiary Consumers','→','Decomposers','(~10% energy passes each level)']},
+    {label:'Carbon Cycle',steps:['CO₂ in atmosphere','→','Photosynthesis (plants)','→','Organic carbon','→','Respiration / Decomposition','→','CO₂ released back']}
+  ],
+  callouts:[
+    '<b>10% Rule:</b> If 10,000 kJ of energy is available at the producer level, only 1,000 kJ passes to primary consumers, 100 kJ to secondary consumers, and just 10 kJ to tertiary consumers.',
+    '<b>Niche vs Habitat:</b> A habitat is WHERE an organism lives. A niche is its ROLE — what it eats, when it\'s active, how it interacts. Two species cannot occupy the same niche in the same habitat indefinitely (competitive exclusion principle).',
+    '<b>Taxonomy memory tip:</b> "Dear King Philip Came Over For Good Soup" = Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species.'
+  ],
+  quiz:[
+    {q:'In the taxonomic hierarchy, which rank is MOST specific?',opts:['Kingdom','Order','Genus','Species'],ans:3,exp:'Species is the most specific rank — a group of organisms that can interbreed and produce fertile offspring. As you move up the hierarchy (toward Domain), the groups become increasingly broad and inclusive.'},
+    {q:'What is the correct format for a scientific name using binomial nomenclature?',opts:['species Genus (e.g., sapiens Homo)','GENUS SPECIES (e.g., HOMO SAPIENS)','Genus species (e.g., Homo sapiens)','Family species (e.g., Hominidae sapiens)'],ans:2,exp:'Binomial nomenclature: the genus name is capitalized and the species epithet is lowercase. Both are italicized (or underlined). Example: Homo sapiens, Panthera leo, Oryza sativa (rice).'},
+    {q:'Which domain contains organisms with a membrane-bound nucleus?',opts:['Bacteria','Archaea','Eukarya','Prokaryota'],ans:2,exp:'Domain Eukarya contains all eukaryotic organisms — those with a membrane-bound nucleus and complex organelles. This includes Kingdoms Protista, Fungi, Plantae, and Animalia. Bacteria and Archaea are prokaryotes.'},
+    {q:'Bees collect nectar from flowers while transferring pollen between flowers. This is an example of:',opts:['Parasitism','Competition','Mutualism','Commensalism'],ans:2,exp:'Mutualism (+/+): both species benefit. The bee obtains food (nectar and pollen), and the flower gets pollinated, enabling reproduction. This is one of the most important mutualistic relationships on Earth.'},
+    {q:'A tapeworm living in a human intestine absorbs nutrients while damaging the host. This is:',opts:['Mutualism','Commensalism','Competition','Parasitism'],ans:3,exp:'Parasitism (+/−): the tapeworm (parasite) benefits by obtaining nutrients and shelter, while the human (host) is harmed. Parasites generally do not kill their hosts immediately, as they depend on them for survival.'},
+    {q:'The 10% Rule of energy transfer means that:',opts:['10% of species are producers','90% of energy is created at each trophic level','Only ~10% of energy from one trophic level passes to the next','Animals are 10% efficient at digestion'],ans:2,exp:'The 10% Rule states that only about 10% of the energy stored in one trophic level is transferred to the next. The remaining ~90% is lost as heat through metabolic processes — this is why food chains are rarely longer than 4-5 links.'},
+    {q:'Which of the following is a PRODUCER in an ecosystem?',opts:['Lion','Grasshopper','Oak tree','Decomposing fungus'],ans:2,exp:'Producers (autotrophs) make their own food through photosynthesis or chemosynthesis. Oak trees, like all green plants, are producers — they capture solar energy and convert CO₂ and water into glucose.'},
+    {q:'What is the role of DECOMPOSERS in an ecosystem?',opts:['Produce energy from sunlight','Eat primary consumers','Break down dead organic matter and return nutrients to the soil','Compete with producers for resources'],ans:2,exp:'Decomposers (fungi and bacteria) break down dead organisms and waste materials into simpler inorganic compounds, returning nutrients like carbon and nitrogen to the soil — completing biogeochemical cycles.'},
+    {q:'An organism\'s niche is BEST described as:',opts:['The physical place where it lives','Its complete role in the ecosystem, including food sources, behavior, and interactions','The climate zone it inhabits','Only the food it eats'],ans:1,exp:'A niche is a species\' full functional role — what it eats, what eats it, what time of day it\'s active, how it affects the ecosystem. Habitat is just the location. Two species cannot occupy the same niche indefinitely (competitive exclusion).'},
+    {q:'The maximum population size an ecosystem can support is called its:',opts:['Population density','Biotic potential','Carrying capacity','Limiting factor'],ans:2,exp:'Carrying capacity (K) is the maximum population size that an environment can sustain with the available resources (food, water, space). Logistic growth produces an S-curve as the population approaches K.'},
+    {q:'Bacteria are classified under which domain?',opts:['Eukarya','Archaea','Bacteria','Protista'],ans:2,exp:'Domain Bacteria contains prokaryotic organisms with cell walls made of peptidoglycan. They are the most abundant and diverse organisms on Earth. Domain Archaea is separate from Bacteria despite both being prokaryotes.'},
+    {q:'Barnacles attach to a whale\'s skin and filter food from water. The whale is unaffected. This is:',opts:['Mutualism','Commensalism','Parasitism','Competition'],ans:1,exp:'Commensalism (+/0): the barnacles benefit (they get a mobile surface to filter-feed from), while the whale is neither benefited nor harmed. This is contrasted with parasitism, where the host IS harmed.'},
+    {q:'Which of the following is NOT part of an organism\'s niche?',opts:['The food it eats','The time of day it is active','Its country of origin','Its predators and prey'],ans:2,exp:'"Country of origin" is not an ecological concept related to niche. A niche encompasses an organism\'s functional role: diet, activity period, habitat use, reproductive behavior, and species interactions.'},
+    {q:'In a forest ecosystem, if a population of deer grows too large and exceeds the carrying capacity, which will MOST LIKELY occur?',opts:['The deer population will continue growing indefinitely','Increased predation, starvation, and disease will reduce the population','All deer will become invasive species','Photosynthesis will increase to feed more deer'],ans:1,exp:'When a population exceeds carrying capacity, density-dependent limiting factors intensify: food and space become scarce, disease spreads more easily, and predators are attracted by abundant prey — driving the population back toward K.'},
+    {q:'During the CARBON CYCLE, how do plants remove CO₂ from the atmosphere?',opts:['Respiration','Decomposition','Photosynthesis','Nitrification'],ans:2,exp:'During photosynthesis, plants absorb CO₂ from the atmosphere and, using sunlight energy, convert it into glucose (organic carbon). This is the primary mechanism by which carbon is removed from the atmosphere and incorporated into living matter.'},
+    {q:'Which kingdom contains organisms that are multicellular, eukaryotic, cannot produce their own food, and absorb nutrients from their environment?',opts:['Plantae','Animalia','Fungi','Protista'],ans:2,exp:'Kingdom Fungi includes mushrooms, molds, and yeasts. They are eukaryotes, mostly multicellular, and heterotrophs that digest food externally and absorb the nutrients — they do NOT perform photosynthesis.'},
+    {q:'Invasive species are harmful to ecosystems because they:',opts:['Help maintain biodiversity','Fill empty ecological niches beneficially','Compete with and often displace native species, disrupting ecological balance','Increase the carrying capacity of the ecosystem'],ans:2,exp:'Invasive species are non-native organisms introduced to new areas. Without natural predators or competitors, they often out-compete native species for resources, alter habitats, and reduce native biodiversity.'},
+    {q:'In which trophic relationship does one organism hunt, kill, and eat another?',opts:['Parasitism','Mutualism','Predation','Commensalism'],ans:2,exp:'Predation (+/−) is an interaction where the predator benefits by consuming the prey, and the prey is harmed (killed). Unlike parasitism, the predator typically kills the prey quickly rather than living on/in it over time.'},
+    {q:'The hierarchical classification from BROADEST to MOST SPECIFIC is:',opts:['Species → Genus → Family → Order → Class → Phylum → Kingdom → Domain','Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species','Kingdom → Domain → Phylum → Genus → Species → Order','Genus → Species → Family → Order → Class → Phylum → Kingdom → Domain'],ans:1,exp:'The correct taxonomic hierarchy from broadest to most specific: Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species. Mnemonic: "Dear King Philip Came Over For Good Soup."'},
+    {q:'A food web differs from a food chain because a food web:',opts:['Shows only one linear pathway of energy flow','Includes only producers and consumers','Shows multiple, interconnected feeding relationships in an ecosystem','Excludes decomposers'],ans:2,exp:'A food chain shows one straight-line pathway of energy flow (grass → grasshopper → frog → snake). A food web is more realistic — it shows all the interconnected feeding relationships, with most organisms eating from multiple sources and being eaten by multiple predators.'},
+  ]
+},
+
+]; // end lessons
+
+// ══════════════════════════════════════════════
+//  BUILD UI
+// ══════════════════════════════════════════════
+
+const nav = document.getElementById('tabNav');
+const main = document.getElementById('main');
+
+lessons.forEach((L, li) => {
+  // Tab button
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (li===0?' active':'');
+  btn.style.setProperty('--la', L.accent);
+  btn.innerHTML = `<span class="tab-dot" style="background:${L.accent}"></span>${L.num.replace('Lesson ','L')}`;
+  btn.title = L.title;
+  btn.addEventListener('click', () => switchTab(li));
+  nav.appendChild(btn);
+
+  // Panel
+  const panel = document.createElement('div');
+  panel.className = 'lesson-panel' + (li===0?' active':'');
+  panel.id = `panel-${li}`;
+  panel.style.setProperty('--la', L.accent);
+  panel.innerHTML = buildPanel(L, li);
+  main.appendChild(panel);
+});
+
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.lesson-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+}
+
+function buildPanel(L, li) {
+  let html = '';
+
+  // Hero
+  html += `<div class="hero" style="--hg:${L.grad}">
+    <div class="hero-num">${L.num}</div>
+    <h2>${L.title}</h2>
+    <p class="hero-tag">${L.tagline}</p>
+  </div>`;
+
+  // Callouts
+  if (L.callouts) {
+    html += `<div class="sec"><div class="sec-hdr"><h3>💡 Key Reminders</h3></div>`;
+    L.callouts.forEach(c => { html += `<div class="callout">${c}</div>`; });
+    html += `</div>`;
+  }
+
+  // Concepts
+  html += `<div class="sec"><div class="sec-hdr"><h3>Core Concepts</h3><span class="sec-pill">${L.concepts.length} topics</span></div>
+    <div class="card-grid">`;
+  L.concepts.forEach(c => {
+    html += `<div class="card"><div class="card-t">${c.t}</div><p>${c.p}</p></div>`;
+  });
+  html += `</div></div>`;
+
+  // Processes
+  if (L.processes) {
+    html += `<div class="sec"><div class="sec-hdr"><h3>Diagrams & Processes</h3></div>`;
+    L.processes.forEach(pr => {
+      html += `<div style="margin-bottom:.6rem"><div style="font-size:.75rem;font-weight:600;color:var(--la);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem">${pr.label}</div>
+        <div class="process">`;
+      pr.steps.forEach((s,si) => {
+        if (s === '→') html += `<span class="proc-arr">→</span>`;
+        else html += `<span class="proc-step">${s}</span>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Key Terms
+  html += `<div class="sec"><div class="sec-hdr"><h3>Key Terms & Definitions</h3><span class="sec-pill">${L.terms.length} terms</span></div>
+    <div class="terms">`;
+  L.terms.forEach(t => {
+    html += `<div class="term"><span class="term-n">${t.n}</span><span class="term-d">${t.d}</span></div>`;
+  });
+  html += `</div></div>`;
+
+  // Tables
+  if (L.tables) {
+    L.tables.forEach(tbl => {
+      html += `<div class="sec"><div class="sec-hdr"><h3>${tbl.title}</h3></div>
+        <div class="tbl-wrap"><table><tr>${tbl.heads.map(h=>`<th>${h}</th>`).join('')}</tr>`;
+      tbl.rows.forEach(row => {
+        html += `<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`;
+      });
+      html += `</table></div></div>`;
+    });
+  }
+
+  // Quiz
+  html += `<div class="quiz-wrap" id="quiz-wrap-${li}">
+    <div class="quiz-hdr">
+      <h3>🧪 Practice Quiz</h3>
+      <div class="score-badge">Score: <span id="score-${li}">0</span> / <span id="total-${li}">${L.quiz.length}</span></div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-${li}"></div></div>
+    <div class="quiz-filter">
+      <button class="flt-btn active" data-li="${li}" data-filter="all">All (${L.quiz.length})</button>
+      <button class="flt-btn" data-li="${li}" data-filter="unanswered">Unanswered</button>
+      <button class="flt-btn" data-li="${li}" data-filter="wrong">Incorrect</button>
+      <button class="flt-btn" data-li="${li}" data-filter="correct">Correct</button>
+    </div>
+    <div id="qlist-${li}">`;
+
+  L.quiz.forEach((item, qi) => {
+    html += `<div class="q-item" id="qi-${li}-${qi}" data-answered="false" data-correct="false">
+      <div class="q-num">Question ${qi+1} of ${L.quiz.length}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="q-opts">`;
+    item.opts.forEach((o, oi) => {
+      html += `<button class="q-opt" data-li="${li}" data-qi="${qi}" data-oi="${oi}">
+        <span class="opt-lbl">${String.fromCharCode(65+oi)}.</span>${o}
+      </button>`;
+    });
+    html += `</div>
+      <div class="q-fb" id="fb-${li}-${qi}"></div>
+    </div>`;
+  });
+
+  html += `</div>
+    <button class="reset-btn" id="reset-${li}">↺ Reset Quiz</button>
+  </div>`;
+
+  return html;
+}
+
+// ══════════════════════════════════════════════
+//  QUIZ LOGIC
+// ══════════════════════════════════════════════
+const scores = lessons.map(() => ({answered:0, correct:0}));
+
+document.addEventListener('click', e => {
+  // Answer option
+  const opt = e.target.closest('.q-opt');
+  if (opt && !opt.disabled) {
+    const li = +opt.dataset.li;
+    const qi = +opt.dataset.qi;
+    const oi = +opt.dataset.oi;
+    const item = lessons[li].quiz[qi];
+    const allOpts = document.querySelectorAll(`.q-opt[data-li="${li}"][data-qi="${qi}"]`);
+    const qItem = document.getElementById(`qi-${li}-${qi}`);
+    const fb = document.getElementById(`fb-${li}-${qi}`);
+
+    allOpts.forEach(b => b.disabled = true);
+    qItem.dataset.answered = 'true';
+
+    const isCorrect = oi === item.ans;
+    if (isCorrect) {
+      opt.classList.add('correct');
+      qItem.dataset.correct = 'true';
+      fb.className = 'q-fb show ok';
+      fb.innerHTML = `✓ Correct! <div class="exp">${item.exp}</div>`;
+      scores[li].correct++;
+    } else {
+      opt.classList.add('wrong');
+      qItem.dataset.correct = 'false';
+      allOpts[item.ans].classList.add('reveal');
+      fb.className = 'q-fb show bad';
+      fb.innerHTML = `✗ Not quite. <div class="exp">${item.exp}</div>`;
+    }
+
+    scores[li].answered++;
+    document.getElementById(`score-${li}`).textContent = scores[li].correct;
+    const pct = (scores[li].answered / lessons[li].quiz.length) * 100;
+    document.getElementById(`prog-${li}`).style.width = pct + '%';
+    return;
+  }
+
+  // Reset
+  const resetBtn = e.target.closest('.reset-btn');
+  if (resetBtn) {
+    const li = +resetBtn.id.split('-')[1];
+    resetQuiz(li);
+    return;
+  }
+
+  // Filter
+  const flt = e.target.closest('.flt-btn');
+  if (flt) {
+    const li = +flt.dataset.li;
+    const filter = flt.dataset.filter;
+    document.querySelectorAll(`.flt-btn[data-li="${li}"]`).forEach(b => b.classList.toggle('active', b.dataset.filter===filter));
+    const items = document.querySelectorAll(`#qlist-${li} .q-item`);
+    items.forEach(item => {
+      let show = true;
+      if (filter === 'unanswered') show = item.dataset.answered === 'false';
+      else if (filter === 'wrong')  show = item.dataset.answered === 'true' && item.dataset.correct === 'false';
+      else if (filter === 'correct') show = item.dataset.correct === 'true';
+      item.style.display = show ? '' : 'none';
+    });
+  }
+});
+
+function resetQuiz(li) {
+  scores[li] = {answered:0, correct:0};
+  document.getElementById(`score-${li}`).textContent = '0';
+  document.getElementById(`prog-${li}`).style.width = '0%';
+  const qItems = document.querySelectorAll(`#qlist-${li} .q-item`);
+  qItems.forEach(item => {
+    item.dataset.answered = 'false';
+    item.dataset.correct = 'false';
+    item.style.display = '';
+  });
+  const allOpts = document.querySelectorAll(`#qlist-${li} .q-opt`);
+  allOpts.forEach(b => {
+    b.disabled = false;
+    b.classList.remove('correct','wrong','reveal');
+  });
+  const allFbs = document.querySelectorAll(`#qlist-${li} .q-fb`);
+  allFbs.forEach(fb => { fb.className = 'q-fb'; fb.innerHTML = ''; });
+  // reset filter to all
+  document.querySelectorAll(`.flt-btn[data-li="${li}"]`).forEach(b => b.classList.toggle('active', b.dataset.filter==='all'));
+}
+</script>
+</body>
+</html>
